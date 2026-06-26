@@ -1,0 +1,4 @@
+.env
+.ai-usage.json
+.npm-cache/
+node_modules/

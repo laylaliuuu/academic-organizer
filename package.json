@@ -1,0 +1,12 @@
+{
+  "name": "academic-organizer",
+  "version": "1.0.0",
+  "description": "A student dashboard that compares free rule-based extraction with optional AI task extraction.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

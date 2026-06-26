@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Academic Organizer</title>
+    <link rel="stylesheet" href="style.css?v=14" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Academic Organizer</p>
+          <h1>Paste class info. Get tasks.</h1>
+          <p class="intro-text">
+            Use the free extractor first, then compare with AI when your API key is set up.
+          </p>
+        </div>
+        <div class="status-pill" id="apiStatus">Checking AI setup...</div>
+      </header>
+
+      <section class="workspace">
+        <div class="input-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Step 1</p>
+              <h2>Paste academic text</h2>
+            </div>
+            <button class="ghost-button" id="clearInput" type="button">Clear</button>
+          </div>
+
+          <div class="paste-course-row" aria-label="Course for pasted text">
+            <label>
+              This paste is for
+              <select id="pasteCourseSelect"></select>
+            </label>
+            <label class="paste-custom-course hidden" id="pasteCustomCourseWrap">
+              New course label
+              <input id="pasteCourseInput" placeholder="BIO 1101" />
+            </label>
+          </div>
+
+          <textarea
+            id="sourceText"
+            spellcheck="true"
+            placeholder="Paste a course syllabus section, professor email, Canvas announcement, or assignment update here..."
+          ></textarea>
+
+          <div class="estimate-panel">
+            <span><strong id="tokenEstimate">0 tokens</strong> estimated input</span>
+            <span><strong id="outputEstimate">0 tokens</strong> AI output guess</span>
+            <span><strong id="costEstimate">$0.000000</strong> estimated AI cost</span>
+          </div>
+
+          <p class="eyebrow action-eyebrow">Step 2</p>
+          <div class="action-row">
+            <button class="primary-button" id="runFast" type="button">Extract Free</button>
+            <button class="secondary-button" id="runCompare" type="button">Compare With AI</button>
+          </div>
+          <p class="helper-text" id="extractMessage">
+            Start with Extract Free. Compare With AI is optional and needs your API key.
+          </p>
+        </div>
+
+        <aside class="summary-panel">
+          <p class="eyebrow">How it works</p>
+          <h2>Review before saving</h2>
+          <ol class="quick-steps">
+            <li>Paste a syllabus, email, or announcement.</li>
+            <li>Run the free extractor or compare it with AI.</li>
+            <li>Add only the tasks that look right.</li>
+          </ol>
+        </aside>
+      </section>
+
+      <section class="comparison-grid waiting" id="comparisonArea" aria-label="Extraction comparison">
+        <div class="review-heading">
+          <p class="eyebrow">Step 3</p>
+          <h2>Review suggestions</h2>
+          <p class="helper-text">Add the useful results to your saved task board. You can edit them later.</p>
+        </div>
+        <div class="results-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Free result</p>
+              <h2>Fast Extract</h2>
+            </div>
+            <span class="tag">Rule-based</span>
+          </div>
+          <div id="fastResults" class="result-list empty-state">No extraction run yet.</div>
+        </div>
+
+        <div class="results-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Optional result</p>
+              <h2>AI Extract</h2>
+            </div>
+            <span class="tag ai-tag">API</span>
+          </div>
+          <div id="aiResults" class="result-list empty-state">Click Compare With AI to ask AI.</div>
+        </div>
+      </section>
+
+      <section class="tasks-section">
+        <div class="section-heading task-heading">
+          <div>
+            <p class="eyebrow">Saved tasks</p>
+            <h2>Your deadline timeline</h2>
+          </div>
+          <div class="board-stats" aria-label="Saved task summary">
+            <span><strong id="courseCount">0</strong> courses</span>
+            <span><strong id="openCount">0</strong> open</span>
+            <span><strong id="doneCount">0</strong> done</span>
+          </div>
+          <div class="filter-row" aria-label="Task filters">
+            <button class="secondary-button add-task-button" id="manualAddTask" type="button">+ Add task</button>
+            <button class="filter-button active" type="button" data-filter="all">All</button>
+            <button class="filter-button" type="button" data-filter="open">Open</button>
+            <button class="filter-button" type="button" data-filter="done">Done</button>
+          </div>
+        </div>
+        <div id="taskBoard" class="timeline-grid empty-state">Accepted tasks will appear here.</div>
+      </section>
+    </main>
+
+    <div class="task-modal hidden" id="taskModal" aria-hidden="true">
+      <form class="task-form" id="taskForm">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Task details</p>
+            <h2 id="taskFormTitle">Add task</h2>
+          </div>
+          <button class="ghost-button" id="cancelTaskForm" type="button">Cancel</button>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Use existing label
+            <select id="courseSelect"></select>
+          </label>
+          <button class="secondary-button label-delete-button" id="deleteCourseLabel" type="button">Delete label</button>
+        </div>
+
+        <label>
+          Course label
+          <input id="taskCourseInput" required placeholder="INFO 4940" />
+        </label>
+
+        <label>
+          Task name
+          <input id="taskTitleInput" required placeholder="Assignment Mini-Project 1" />
+        </label>
+
+        <div class="form-grid">
+          <label>
+            Due date
+            <input id="taskDateInput" type="date" required />
+          </label>
+          <label>
+            Due time
+            <input id="taskTimeInput" type="time" value="23:59" />
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button class="secondary-button" id="cancelTaskFormBottom" type="button">Cancel</button>
+          <button class="primary-button" type="submit">Save task</button>
+        </div>
+      </form>
+    </div>
+
+    <script src="script.js?v=23"></script>
+  </body>
+</html>
